@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bottle Grass | 瓶中草 - 陽光植栽設計</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            yellow: '#FCD34D', // 陽光黃
+                            green: '#4ADE80',  // 嫩芽綠
+                            darkgreen: '#065F46', // 深綠質感
+                            cream: '#FEFCE8',  // 奶油白背景
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans TC', 'sans-serif'],
+                        display: ['Fredoka', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #FEFCE8;
+        }
+        
+        .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* 頁面切換動畫 */
+        .page-transition {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="text-gray-700">
+
+    <!-- 頂部導覽列 -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-md shadow-sm z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center cursor-pointer" onclick="showPage('home')">
+                    <div class="w-10 h-10 bg-brand-yellow rounded-full flex items-center justify-center mr-2 shadow-inner">
+                        <i class="fa-solid fa-seedling text-white text-xl"></i>
+                    </div>
+                    <span class="font-display font-bold text-2xl text-brand-darkgreen tracking-wide">Bottle Grass</span>
+                </div>
+
+                <!-- 電腦版選單 -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#products" onclick="showPage('home')" class="text-gray-600 hover:text-brand-green font-medium transition">熱門植栽</a>
+                    <a href="#care" onclick="showPage('home')" class="text-gray-600 hover:text-brand-green font-medium transition">養護知識</a>
+                    <a href="#videos" onclick="showPage('home')" class="text-gray-600 hover:text-brand-green font-medium transition">療癒短影音</a>
+                    <a href="#social" onclick="showPage('home')" class="text-gray-600 hover:text-brand-green font-medium transition">社群動態</a>
+                    <a href="https://line.me/ti/p/@yourid" target="_blank" class="bg-brand-green text-white px-5 py-2 rounded-full font-bold hover:bg-green-500 transition shadow-lg flex items-center gap-2">
+                        <i class="fa-brands fa-line text-xl"></i> 私訊諮詢
+                    </a>
+                </div>
+
+                <!-- 手機版選單按鈕 -->
+                <button class="md:hidden text-gray-600 focus:outline-none" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- 手機版選單展開 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t p-4 space-y-4 shadow-lg absolute w-full z-40">
+            <a href="#products" onclick="showPage('home');toggleMenu()" class="block text-center py-2 text-gray-700 font-medium">熱門植栽</a>
+            <a href="#care" onclick="showPage('home');toggleMenu()" class="block text-center py-2 text-gray-700 font-medium">養護知識</a>
+            <a href="#videos" onclick="showPage('home');toggleMenu()" class="block text-center py-2 text-gray-700 font-medium">療癒短影音</a>
+            <a href="https://line.me/ti/p/@yourid" class="block text-center py-2 bg-[#00B900] text-white rounded-lg font-bold">LINE 諮詢</a>
+        </div>
+    </nav>
+
+    <!-- 主頁面容器 -->
+    <main id="home-view" class="page-transition">
+        
+        <!-- Hero Section -->
+        <header class="relative pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden">
+            <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-brand-yellow rounded-full mix-blend-multiply filter blur-3xl opacity-30"></div>
+            <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-brand-green rounded-full mix-blend-multiply filter blur-3xl opacity-30"></div>
+
+            <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center">
+                <div class="w-full md:w-1/2 mb-10 md:mb-0 z-10">
+                    <span class="inline-block bg-brand-yellow/20 text-yellow-700 px-4 py-1 rounded-full text-sm font-bold mb-4">
+                        <i class="fa-solid fa-sun mr-2"></i>讓陽光住進你的生活
+                    </span>
+                    <h1 class="text-4xl md:text-6xl font-bold text-gray-800 leading-tight mb-6">
+                        打造專屬你的<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-yellow to-brand-green font-display">療癒小森林</span>
+                    </h1>
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed max-w-lg">
+                        Bottle Grass 嚴選多肉植物與質感盆器。不需要大大的庭院，只要一個窗台，就能擁有一片會呼吸的風景。
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#products" class="bg-brand-yellow text-gray-900 px-8 py-3 rounded-full font-bold shadow-lg hover:bg-yellow-400 transition transform hover:-translate-y-1">
+                            挑選植栽
+                        </a>
+                        <a href="https://www.instagram.com/bottle_grass/" target="_blank" class="bg-white border-2 border-brand-green text-brand-green px-8 py-3 rounded-full font-bold hover:bg-brand-green hover:text-white transition">
+                            逛逛 IG
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="w-full md:w-1/2 relative flex justify-center">
+                    <div class="relative w-80 h-80 md:w-[500px] md:h-[500px]">
+                        <img src="https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="陽光下的多肉植物" class="w-full h-full object-cover rounded-[2rem] shadow-2xl float-animation relative z-10 border-4 border-white">
+                        <div class="absolute -bottom-10 -left-6 bg-white p-4 rounded-xl shadow-xl z-20 flex items-center gap-3 animate-bounce" style="animation-duration: 3s;">
+                            <div class="bg-green-100 p-2 rounded-full text-brand-green">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-sm">好照顧</p>
+                                <p class="text-xs text-gray-500">適合新手入門</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 1. 產品介紹 (擴增為 6 個) -->
+        <section id="products" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-bold text-gray-800 font-display">
+                        <span class="text-brand-green">New Arrivals</span> 熱門選品
+                    </h2>
+                    <div class="w-20 h-1 bg-brand-yellow mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- 商品 1: 兔耳 -->
+                    <div class="group bg-brand-cream rounded-2xl overflow-hidden hover:shadow-xl transition duration-300 border border-transparent hover:border-brand-yellow">
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1509423355108-74d90291f97c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <span class="absolute top-3 right-3 bg-brand-yellow text-xs font-bold px-3 py-1 rounded-full shadow">熱銷</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">兔耳系列多肉</h3>
+                            <p class="text-gray-500 text-sm mb-4">毛茸茸的質感，像兔子耳朵一樣可愛，療癒感滿分。</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-brand-darkgreen font-bold text-lg">NT$ 350</span>
+                                <button class="text-brand-green hover:text-brand-darkgreen" onclick="showLineModal('兔耳系列')">
+                                    <i class="fa-solid fa-comment-dots"></i> 詢問是否有貨
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 商品 2: 水泥盆 -->
+                    <div class="group bg-brand-cream rounded-2xl overflow-hidden hover:shadow-xl transition duration-300 border border-transparent hover:border-brand-yellow">
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1545241047-6083a3684587?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">極簡水泥盆栽</h3>
+                            <p class="text-gray-500 text-sm mb-4">搭配工業風水泥盆，適合辦公桌擺設，簡約有型。</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-brand-darkgreen font-bold text-lg">NT$ 480</span>
+                                <button class="text-brand-green hover:text-brand-darkgreen" onclick="showLineModal('水泥盆栽')">
+                                    <i class="fa-solid fa-comment-dots"></i> 詢問是否有貨
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 商品 3: 組盆 -->
+                    <div class="group bg-brand-cream rounded-2xl overflow-hidden hover:shadow-xl transition duration-300 border border-transparent hover:border-brand-yellow">
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <span class="absolute top-3 right-3 bg-brand-green text-white text-xs font-bold px-3 py-1 rounded-full shadow">新品</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">綜合多肉組盆</h3>
+                            <p class="text-gray-500 text-sm mb-4">設計師手作組盆，色彩豐富，送禮首選。</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-brand-darkgreen font-bold text-lg">NT$ 880</span>
+                                <button class="text-brand-green hover:text-brand-darkgreen" onclick="showLineModal('綜合組盆')">
+                                    <i class="fa-solid fa-comment-dots"></i> 詢問是否有貨
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 商品 4: 熊童子 (新增) -->
+                    <div class="group bg-brand-cream rounded-2xl overflow-hidden hover:shadow-xl transition duration-300 border border-transparent hover:border-brand-yellow">
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1520302630591-a6e695077571?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <span class="absolute top-3 right-3 bg-brand-yellow text-xs font-bold px-3 py-1 rounded-full shadow">超人氣</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">黃斑熊童子</h3>
+                            <p class="text-gray-500 text-sm mb-4">胖嘟嘟的爪子帶有黃色錦斑，像塗了指甲油一樣。</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-brand-darkgreen font-bold text-lg">NT$ 420</span>
+                                <button class="text-brand-green hover:text-brand-darkgreen" onclick="showLineModal('黃斑熊童子')">
+                                    <i class="fa-solid fa-comment-dots"></i> 詢問是否有貨
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 商品 5: 山地玫瑰 (新增) -->
+                    <div class="group bg-brand-cream rounded-2xl overflow-hidden hover:shadow-xl transition duration-300 border border-transparent hover:border-brand-yellow">
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1611082531392-424a6e87a2a0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">粉紅山地玫瑰</h3>
+                            <p class="text-gray-500 text-sm mb-4">休眠時葉片會包覆起來如同玫瑰花苞，浪漫唯美。</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-brand-darkgreen font-bold text-lg">NT$ 550</span>
+                                <button class="text-brand-green hover:text-brand-darkgreen" onclick="showLineModal('粉紅山地玫瑰')">
+                                    <i class="fa-solid fa-comment-dots"></i> 詢問是否有貨
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 商品 6: 玉露 (新增) -->
+                    <div class="group bg-brand-cream rounded-2xl overflow-hidden hover:shadow-xl transition duration-300 border border-transparent hover:border-brand-yellow">
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1551603507-6b4df9d1b702?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <span class="absolute top-3 right-3 bg-brand-green text-white text-xs font-bold px-3 py-1 rounded-full shadow">透亮</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">冰燈玉露</h3>
+                            <p class="text-gray-500 text-sm mb-4">葉片頂端如水晶般透明，在陽光下閃閃發光。</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-brand-darkgreen font-bold text-lg">NT$ 380</span>
+                                <button class="text-brand-green hover:text-brand-darkgreen" onclick="showLineModal('冰燈玉露')">
+                                    <i class="fa-solid fa-comment-dots"></i> 詢問是否有貨
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                
+                <div class="text-center mt-12">
+                    <a href="https://www.instagram.com/bottle_grass/" target="_blank" class="inline-flex items-center text-gray-600 hover:text-brand-green transition font-bold border-b-2 border-transparent hover:border-brand-green pb-1">
+                        看更多款式請至 IG <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 短影音專區 -->
+        <section id="videos" class="py-20 bg-brand-cream relative overflow-hidden">
+            <i class="fa-solid fa-leaf text-9xl text-green-100 absolute -left-10 top-20 opacity-50 rotate-45"></i>
+            
+            <div class="max-w-7xl mx-auto px-4 relative z-10">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-10">
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-800 font-display">
+                            <i class="fa-solid fa-video text-brand-yellow mr-2"></i> Plant Vlog
+                        </h2>
+                        <p class="text-gray-500 mt-2">跟著我們一起享受被植物包圍的療癒時光</p>
+                    </div>
+                    <div class="hidden md:block">
+                        <button class="w-10 h-10 rounded-full bg-white shadow hover:bg-brand-yellow transition" onclick="scrollVideos('left')"><i class="fa-solid fa-chevron-left"></i></button>
+                        <button class="w-10 h-10 rounded-full bg-white shadow hover:bg-brand-yellow transition" onclick="scrollVideos('right')"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- 橫向捲動容器 -->
+                <div id="videoContainer" class="flex overflow-x-auto space-x-6 pb-8 hide-scrollbar snap-x snap-mandatory">
+                    <!-- 預覽影片 1 -->
+                    <div class="min-w-[280px] md:min-w-[320px] h-[500px] bg-black rounded-3xl relative overflow-hidden shadow-2xl snap-center group cursor-pointer transform hover:-translate-y-2 transition duration-300">
+                        <img src="https://images.unsplash.com/photo-1520302630591-a6e695077571?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition">
+                        <div class="absolute inset-0 flex items-center justify-center"><div class="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center group-hover:scale-110 transition"><i class="fa-solid fa-play text-white text-2xl ml-1"></i></div></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 to-transparent text-white">
+                            <p class="font-bold text-lg">如何幫多肉換盆？</p>
+                            <p class="text-xs text-gray-300 mt-1"><i class="fa-regular fa-eye"></i> 1.2k views</p>
+                        </div>
+                    </div>
+                    <!-- 預覽影片 2 -->
+                    <div class="min-w-[280px] md:min-w-[320px] h-[500px] bg-black rounded-3xl relative overflow-hidden shadow-2xl snap-center group cursor-pointer transform hover:-translate-y-2 transition duration-300">
+                        <img src="https://images.unsplash.com/photo-1463936575829-25148e1db1b8?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition">
+                        <div class="absolute inset-0 flex items-center justify-center"><div class="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center group-hover:scale-110 transition"><i class="fa-solid fa-play text-white text-2xl ml-1"></i></div></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 to-transparent text-white">
+                            <p class="font-bold text-lg">早晨的澆水儀式</p>
+                            <p class="text-xs text-gray-300 mt-1"><i class="fa-regular fa-eye"></i> 856 views</p>
+                        </div>
+                    </div>
+                     <!-- 預覽影片 3 -->
+                     <div class="min-w-[280px] md:min-w-[320px] h-[500px] bg-black rounded-3xl relative overflow-hidden shadow-2xl snap-center group cursor-pointer transform hover:-translate-y-2 transition duration-300">
+                        <img src="https://images.unsplash.com/photo-1509744666574-e358ad7a6f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition">
+                        <div class="absolute inset-0 flex items-center justify-center"><div class="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center group-hover:scale-110 transition"><i class="fa-solid fa-play text-white text-2xl ml-1"></i></div></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 to-transparent text-white">
+                            <p class="font-bold text-lg">新品開箱！超美錦斑</p>
+                            <p class="text-xs text-gray-300 mt-1"><i class="fa-regular fa-eye"></i> 2.3k views</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 更多影片按鈕 -->
+                <div class="text-center mt-10">
+                    <button onclick="showPage('videos')" class="px-8 py-3 bg-white border-2 border-brand-yellow text-brand-darkgreen rounded-full font-bold hover:bg-brand-yellow hover:text-white transition shadow-sm">
+                        更多影片 <i class="fa-solid fa-play-circle ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 植物養護知識 -->
+        <section id="care" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-bold text-gray-800 font-display">
+                        Plant Care <span class="text-brand-yellow">101</span>
+                    </h2>
+                    <p class="text-gray-500 mt-2">簡單三步驟，讓你的植物頭好壯壯</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- 知識卡片 1 -->
+                    <div class="bg-green-50 rounded-2xl p-8 hover:bg-green-100 transition duration-300">
+                        <div class="w-14 h-14 bg-brand-yellow rounded-full flex items-center justify-center mb-6 shadow-md text-white text-2xl">
+                            <i class="fa-solid fa-sun"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-darkgreen mb-3">陽光需求</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            多肉植物喜歡通風且光線充足的環境。建議放在陽台或窗邊，每天至少 4-6 小時的散射光最為理想。避免夏季正午直射。
+                        </p>
+                    </div>
+
+                    <!-- 知識卡片 2 -->
+                    <div class="bg-blue-50 rounded-2xl p-8 hover:bg-blue-100 transition duration-300">
+                        <div class="w-14 h-14 bg-blue-400 rounded-full flex items-center justify-center mb-6 shadow-md text-white text-2xl">
+                            <i class="fa-solid fa-droplet"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-blue-900 mb-3">澆水頻率</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            「土乾才澆透」是黃金法則。春秋生長季約 1-2 週一次；夏季與冬季休眠期則需減少水量，保持土壤微乾。
+                        </p>
+                    </div>
+
+                    <!-- 知識卡片 3 -->
+                    <div class="bg-orange-50 rounded-2xl p-8 hover:bg-orange-100 transition duration-300">
+                        <div class="w-14 h-14 bg-orange-400 rounded-full flex items-center justify-center mb-6 shadow-md text-white text-2xl">
+                            <i class="fa-solid fa-wind"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-orange-900 mb-3">介質與通風</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            使用排水性良好的顆粒土（如多肉專用土）。環境通風非常重要，能預防悶熱造成的爛根或病蟲害。
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="mt-10 p-6 border-2 border-dashed border-gray-300 rounded-2xl text-center">
+                    <p class="text-gray-600">
+                        <i class="fa-regular fa-lightbulb text-brand-yellow text-xl mr-2"></i> 
+                        不確定家裡的環境適合哪種植物？拍張照傳給我們，幫您健檢！
+                    </p>
+                    <button onclick="showLineModal('環境健檢')" class="mt-4 text-brand-green font-bold underline hover:text-brand-darkgreen">傳送照片至 LINE</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. IG 社群連結 (更新為正確 IG 連結) -->
+        <section id="social" class="py-20 bg-brand-cream border-t border-brand-yellow/20">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="flex flex-col md:flex-row justify-between items-center mb-10">
+                    <div class="flex items-center gap-4 mb-6 md:mb-0">
+                        <!-- 
+                            注意：實際的即時 IG 同步需要後端 API 串接或第三方付費 Widget (如 Elfsight)。
+                            此處為靜態模擬展示，點擊後會正確連至 IG 頁面。
+                        -->
+                        <div class="w-16 h-16 rounded-full p-[2px] bg-gradient-to-tr from-yellow-400 via-red-500 to-purple-500 cursor-pointer" onclick="window.open('https://www.instagram.com/bottle_grass/', '_blank')">
+                            <img src="https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" class="w-full h-full rounded-full border-2 border-white object-cover">
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-xl cursor-pointer hover:text-brand-green transition" onclick="window.open('https://www.instagram.com/bottle_grass/', '_blank')">bottle_grass</h3>
+                            <p class="text-sm text-gray-500">Bottle Grass 瓶中草 | 多肉 | 植栽</p>
+                            <a href="https://www.instagram.com/bottle_grass/" target="_blank" class="text-blue-500 text-sm font-bold">追蹤我們</a>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <a href="https://www.facebook.com/" target="_blank" class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center hover:scale-110 transition"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/bottle_grass/" target="_blank" class="w-10 h-10 bg-gradient-to-tr from-yellow-400 via-red-500 to-purple-500 text-white rounded-full flex items-center justify-center hover:scale-110 transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://line.me/ti/p/@yourid" target="_blank" class="w-10 h-10 bg-[#00B900] text-white rounded-full flex items-center justify-center hover:scale-110 transition"><i class="fa-brands fa-line"></i></a>
+                    </div>
+                </div>
+
+                <!-- 模擬 IG Grid (皆連結至 IG) -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-4">
+                    <a href="https://www.instagram.com/bottle_grass/" target="_blank" class="aspect-square relative group overflow-hidden cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1446071103084-c257b5f70672?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white transition">
+                            <i class="fa-solid fa-heart mr-2"></i> 156
+                        </div>
+                    </a>
+                    <a href="https://www.instagram.com/bottle_grass/" target="_blank" class="aspect-square relative group overflow-hidden cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1463320726281-696a485928c7?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white transition">
+                            <i class="fa-solid fa-heart mr-2"></i> 203
+                        </div>
+                    </a>
+                    <a href="https://www.instagram.com/bottle_grass/" target="_blank" class="aspect-square relative group overflow-hidden cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1524225010077-df907293a105?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white transition">
+                            <i class="fa-solid fa-video mr-2"></i> 542
+                        </div>
+                    </a>
+                    <a href="https://www.instagram.com/bottle_grass/" target="_blank" class="aspect-square relative group overflow-hidden cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1509223197845-458d87318791?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white transition">
+                            <i class="fa-solid fa-clone mr-2"></i> 89
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 「更多影片」的獨立分頁 (隱藏版面) -->
+    <section id="videos-view" class="hidden min-h-screen bg-brand-cream pt-24 pb-20 page-transition">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center mb-8">
+                <button onclick="showPage('home')" class="mr-4 w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-brand-yellow transition shadow">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <h2 class="text-3xl font-bold text-brand-darkgreen font-display">所有影片列表</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- 影片 1 -->
+                <div class="h-[500px] bg-black rounded-3xl relative overflow-hidden shadow-xl group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1520302630591-a6e695077571?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover opacity-80">
+                    <div class="absolute inset-0 flex items-center justify-center"><i class="fa-solid fa-play text-white text-4xl opacity-80 group-hover:scale-125 transition"></i></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent text-white">
+                        <p class="font-bold">如何幫多肉換盆？</p>
+                    </div>
+                </div>
+                <!-- 影片 2 -->
+                <div class="h-[500px] bg-black rounded-3xl relative overflow-hidden shadow-xl group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1463936575829-25148e1db1b8?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover opacity-80">
+                    <div class="absolute inset-0 flex items-center justify-center"><i class="fa-solid fa-play text-white text-4xl opacity-80 group-hover:scale-125 transition"></i></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent text-white">
+                        <p class="font-bold">早晨的澆水儀式</p>
+                    </div>
+                </div>
+                <!-- 影片 3 -->
+                <div class="h-[500px] bg-black rounded-3xl relative overflow-hidden shadow-xl group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1509744666574-e358ad7a6f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover opacity-80">
+                    <div class="absolute inset-0 flex items-center justify-center"><i class="fa-solid fa-play text-white text-4xl opacity-80 group-hover:scale-125 transition"></i></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent text-white">
+                        <p class="font-bold">新品開箱！超美錦斑</p>
+                    </div>
+                </div>
+                <!-- 影片 4 -->
+                <div class="h-[500px] bg-black rounded-3xl relative overflow-hidden shadow-xl group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1544155877-497df5711c4d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover opacity-80">
+                    <div class="absolute inset-0 flex items-center justify-center"><i class="fa-solid fa-play text-white text-4xl opacity-80 group-hover:scale-125 transition"></i></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent text-white">
+                        <p class="font-bold">工作室的一天</p>
+                    </div>
+                </div>
+                <!-- 影片 5 (更多範例) -->
+                <div class="h-[500px] bg-black rounded-3xl relative overflow-hidden shadow-xl group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1416879115533-19ce32994004?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover opacity-80">
+                    <div class="absolute inset-0 flex items-center justify-center"><i class="fa-solid fa-play text-white text-4xl opacity-80 group-hover:scale-125 transition"></i></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent text-white">
+                        <p class="font-bold">多肉葉孵教學</p>
+                    </div>
+                </div>
+                <!-- 影片 6 (更多範例) -->
+                <div class="h-[500px] bg-black rounded-3xl relative overflow-hidden shadow-xl group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1545239351-ef35f43d514b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover opacity-80">
+                    <div class="absolute inset-0 flex items-center justify-center"><i class="fa-solid fa-play text-white text-4xl opacity-80 group-hover:scale-125 transition"></i></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent text-white">
+                        <p class="font-bold">窗台佈置靈感</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <button onclick="showPage('home')" class="text-gray-500 hover:text-brand-darkgreen underline">返回首頁</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-darkgreen text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 text-center md:text-left md:flex justify-between items-center">
+            <div class="mb-6 md:mb-0">
+                <h4 class="text-2xl font-bold font-display mb-2">Bottle Grass</h4>
+                <p class="text-green-200 text-sm">把陽光與綠意帶進你的生活</p>
+            </div>
+            <div class="text-sm text-green-200">
+                <p>© 2025 Bottle Grass Studio. All Rights Reserved.</p>
+                <p class="mt-1">Designed for Plant Lovers.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Line Button (固定在右下角) -->
+    <a href="https://line.me/ti/p/@yourid" target="_blank" class="fixed bottom-6 right-6 z-50 animate-bounce hover:animate-none">
+        <div class="w-14 h-14 bg-[#00B900] rounded-full shadow-xl flex items-center justify-center text-white text-3xl hover:bg-[#009900] transition ring-4 ring-white">
+            <i class="fa-brands fa-line"></i>
+        </div>
+    </a>
+
+    <!-- Line 引導 Modal (模擬彈窗) -->
+    <div id="lineModal" class="fixed inset-0 bg-black/50 z-[60] hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl p-6 max-w-sm w-full text-center relative shadow-2xl">
+            <button onclick="document.getElementById('lineModal').classList.add('hidden')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+                <i class="fa-solid fa-times text-xl"></i>
+            </button>
+            <div class="w-16 h-16 bg-[#00B900] rounded-full mx-auto flex items-center justify-center text-white text-3xl mb-4 shadow-lg">
+                <i class="fa-brands fa-line"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2">私訊 Bottle Grass</h3>
+            <p class="text-gray-600 mb-6 text-sm">您正在詢問關於「<span id="modalProduct" class="text-brand-darkgreen font-bold"></span>」的資訊，點擊下方按鈕加入官方帳號好友！</p>
+            <a href="https://line.me/ti/p/@yourid" target="_blank" class="block w-full bg-[#00B900] text-white py-3 rounded-lg font-bold hover:bg-[#009900] transition">
+                前往 LINE 聊天
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // SPA 頁面切換控制
+        function showPage(pageId) {
+            const homeView = document.getElementById('home-view');
+            const videosView = document.getElementById('videos-view');
+            
+            if (pageId === 'videos') {
+                homeView.classList.add('hidden');
+                videosView.classList.remove('hidden');
+                window.scrollTo(0, 0);
+            } else {
+                homeView.classList.remove('hidden');
+                videosView.classList.add('hidden');
+            }
+        }
+        
+        // 手機選單開關
+        function toggleMenu() {
+             document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // 橫向捲動控制
+        function scrollVideos(direction) {
+            const container = document.getElementById('videoContainer');
+            const scrollAmount = 300;
+            if (direction === 'left') {
+                container.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+            } else {
+                container.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+            }
+        }
+
+        // 顯示 LINE 引導視窗
+        fnction showLineModal(productName) {
+            const modal = document.getElementById('lineModal');
+            const productSpan = document.getElementById('modalProduct');
+            productSpan.innerText = productName;
+            modal.classList.remove('hidden');
+        }
+
+        // 點擊 Modal 背景關閉
+        document.getElementById('lineModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
